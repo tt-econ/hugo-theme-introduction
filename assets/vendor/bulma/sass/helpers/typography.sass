@@ -1,7 +1,8 @@
+@use "sass:list"
 =typography-size($target:'')
   @each $size in $sizes
-    $i: index($sizes, $size)
-    .is-size-#{$i}#{if($target == '', '', '-' + $target)}
+    $i: list.index($sizes, $size)
+    .is-size-#{$i}#{if(sass($target == ''): ''; else: '-' + $target)}
       font-size: $size !important
 
 +typography-size()

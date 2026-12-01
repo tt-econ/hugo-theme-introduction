@@ -1,3 +1,4 @@
+@use "sass:list"
 $navbar-background-color: $scheme-main !default
 $navbar-box-shadow-size: 0 2px 0 0 !default
 $navbar-box-shadow-color: $background !default
@@ -58,8 +59,8 @@ $navbar-breakpoint: $desktop !default
   position: relative
   z-index: $navbar-z
   @each $name, $pair in $colors
-    $color: nth($pair, 1)
-    $color-invert: nth($pair, 2)
+    $color: list.nth($pair, 1)
+    $color-invert: list.nth($pair, 2)
     &.is-#{$name}
       background-color: $color
       color: $color-invert

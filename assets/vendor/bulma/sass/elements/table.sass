@@ -1,3 +1,4 @@
+@use "sass:list"
 $table-color: $text-strong !default
 $table-background-color: $scheme-main !default
 
@@ -35,8 +36,8 @@ $table-striped-row-even-hover-background-color: $scheme-main-ter !default
     vertical-align: top
     // Colors
     @each $name, $pair in $colors
-      $color: nth($pair, 1)
-      $color-invert: nth($pair, 2)
+      $color: list.nth($pair, 1)
+      $color-invert: list.nth($pair, 2)
       &.is-#{$name}
         background-color: $color
         border-color: $color

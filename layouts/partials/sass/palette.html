@@ -1,0 +1,23 @@
+{{- /*
+  Bulma 0.9 and the theme use one Sass scope for palette overrides and shared
+  placeholders. Assemble the fragments in cascade order before compilation.
+*/ -}}
+{{- $bulma := resources.Get "sass/bulma.toml" | transform.Unmarshal -}}
+{{- $files := slice "sass/_fonts.sass" (printf "sass/_%s-variables.sass" .) "sass/_base-variables.sass" -}}
+{{- range $bulma.styles -}}
+  {{- $files = $files | append (printf "vendor/bulma/sass/%s.sass" .) -}}
+{{- end -}}
+
+{{- $parts := slice -}}
+{{- range $files -}}
+  {{- $parts = $parts | append (resources.Get .).Content -}}
+{{- end -}}
+{{- $parts = $parts | append `@include meta.load-css("fontawesome")` `@include meta.load-css("academicons")` -}}
+{{- range slice "sass/_base.sass" (printf "sass/_%s-style.sass" .) -}}
+  {{- $parts = $parts | append (resources.Get .).Content -}}
+{{- end -}}
+
+{{- /* Sass's built-in modules emit no CSS and must be loaded before rules. */ -}}
+{{- $source := delimit $parts "\n\n" -}}
+{{- $uses := `(?m)^@use ["']sass:[a-z-]+["'](?: as [a-zA-Z0-9_-]+)?[ \t]*;?[ \t]*$` -}}
+{{- return (dict "modules" (findRE $uses $source) "rules" (replaceRE $uses "" $source)) -}}

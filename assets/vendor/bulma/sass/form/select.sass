@@ -1,3 +1,4 @@
+@use "sass:list"
 .select
   display: inline-block
   max-width: 100%
@@ -40,7 +41,7 @@
       border-color: $input-hover-color
   // Colors
   @each $name, $pair in $colors
-    $color: nth($pair, 1)
+    $color: list.nth($pair, 1)
     &.is-#{$name}
       &:not(:hover)::after
         border-color: $color

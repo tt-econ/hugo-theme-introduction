@@ -1,0 +1,15 @@
+{{- $modules := slice `@use "sass:meta"` -}}
+{{- $rules := "" -}}
+{{- if eq . "auto" -}}
+  {{- $light := partial "sass/palette.html" "light" -}}
+  {{- $dark := partial "sass/palette.html" "dark" -}}
+  {{- $modules = $modules | append $light.modules -}}
+  {{- $modules = $modules | append $dark.modules -}}
+  {{- $darkRules := $dark.rules | strings.TrimSpace | replaceRE "\n" "\n    " -}}
+  {{- $rules = printf "%s\n\n@media (prefers-color-scheme: dark)\n    %s\n" $light.rules $darkRules -}}
+{{- else -}}
+  {{- $palette := partial "sass/palette.html" . -}}
+  {{- $modules = $modules | append $palette.modules -}}
+  {{- $rules = $palette.rules -}}
+{{- end -}}
+{{- return (printf "%s\n\n%s\n" (delimit (uniq $modules) "\n") $rules) -}}
